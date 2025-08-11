@@ -1,23 +1,19 @@
-import type { Config } from "tailwindcss"
-import defaultConfig from "shadcn/ui/tailwind.config"
+import type { Config } from "tailwindcss";
 
-export default {
-  ...defaultConfig,
+const config: Config = {
   content: [
-    ...defaultConfig.content,
     "./pages/**/*.{js,ts,jsx,tsx,mdx}",
     "./components/**/*.{js,ts,jsx,tsx,mdx}",
     "./app/**/*.{js,ts,jsx,tsx,mdx}",
     "*.{js,ts,jsx,tsx,mdx}",
   ],
   theme: {
-    ...defaultConfig.theme,
     extend: {
-      ...defaultConfig.theme.extend,
       colors: {
-        ...defaultConfig.theme.extend.colors,
         background: "var(--background)",
         foreground: "var(--foreground)",
+        border: "var(--border)",
+        ring: "var(--ring)",
       },
       borderRadius: {
         lg: "var(--radius)",
@@ -26,5 +22,7 @@ export default {
       },
     },
   },
-  plugins: [...defaultConfig.plugins, require("tailwindcss-animate")],
-} satisfies Config
+  plugins: [require("tailwindcss-animate")],
+};
+
+export default config;
